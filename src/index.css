@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+/* Dark mode driven by a class on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Semantic design tokens. Clean, neutral shopping palette. These flip between
+   light and dark. Components consume the Tailwind utilities generated from
+   @theme inline below (bg-bg, text-fg, etc.)
+--------------------------------------------------------------------------- */
+:root {
+  --bg: #f6f7f9;
+  --bg-soft: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #f1f3f5;
+  --fg: #0f172a;
+  --fg-muted: #475569;
+  --fg-subtle: #94a3b8;
+  --hairline: rgba(15, 23, 42, 0.09);
+  --hairline-strong: rgba(15, 23, 42, 0.16);
+  --shell: rgba(15, 23, 42, 0.04);
+  --core: #ffffff;
+  --inset-top: transparent;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.1), 0 2px 4px rgba(15, 23, 42, 0.06);
+}
+
+.dark {
+  --bg: #0b0c0e;
+  --bg-soft: #111316;
+  --surface: #16181c;
+  --surface-2: #1d2024;
+  --fg: #f1f5f9;
+  --fg-muted: #9aa6b6;
+  --fg-subtle: #64748b;
+  --hairline: rgba(255, 255, 255, 0.10);
+  --hairline-strong: rgba(255, 255, 255, 0.17);
+  --shell: rgba(255, 255, 255, 0.045);
+  --core: #16181c;
+  --inset-top: transparent;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Headings now use the clean sans face. Keeping --font-serif aliased to sans
+     means every existing `font-serif` usage renders as Geist with no churn. */
+  --font-serif: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-shell: var(--shell);
+  --color-core: var(--core);
+
+  /* Single savings/CTA green on a neutral base. Black text on these greens is
+     high-contrast (~6:1), so existing text-black usages stay accessible. */
+  --color-accent: #16a34a;
+  --color-accent-soft: #22c55e;
+  --color-accent-deep: #15803d;
+  --color-accent-dim: #14532d;
+  --color-blue: #2f6fed;
+  --color-blue-soft: #93c2ff;
+  --color-blue-deep: #1f6fe0;
+  --color-danger: #e5484d;
+  --color-warning: #f5a623;
+
+  --radius-squircle: 0.75rem;
+  --radius-squircle-lg: 1rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--hairline);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-sans);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+
+  ::selection {
+    background: rgba(22, 163, 74, 0.22);
+    color: var(--fg);
+  }
+
+  /* Slim neutral scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--hairline-strong);
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  /* Clean single-surface card. Kept the class names so nothing breaks; the
+     double-bezel look is gone in favor of a subtle border + soft shadow. */
+  .bezel-shell {
+    background-color: transparent;
+    border-radius: var(--radius-squircle-lg);
+    padding: 0;
+  }
+
+  .bezel-core {
+    background-color: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-squircle-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Small section label. Simpler, calmer than the old mono tag. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.3rem 0.7rem;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fg-muted);
+    border: 1px solid var(--hairline);
+    background-color: var(--surface);
+  }
+
+  .nums {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum";
+    letter-spacing: -0.01em;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

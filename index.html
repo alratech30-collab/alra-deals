@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Alra Deals is a premium AI-powered financial newsroom for the best verified shopping deals." />
+    <title>Alra Deals. AI-Curated Verified Deals</title>
+    <script>
+      // Prevent flash of incorrect theme before React hydrates.
+      (function () {
+        try {
+          var stored = localStorage.getItem('alra-theme');
+          var theme = stored || 'dark';
+          var root = document.documentElement;
+          root.classList.remove('light', 'dark');
+          root.classList.add(theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
